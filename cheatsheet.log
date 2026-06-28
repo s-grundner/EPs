@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.22.0 (TeX Live 2025)  (format=lualatex 2026.1.20)  29 JUN 2026 00:28
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2025)  (format=lualatex 2026.1.20)  29 JUN 2026 00:57
  restricted system commands enabled.
  file:line:error style messages enabled.
 **d:/repos-jku/EPS/cheatsheet.tex
@@ -740,14 +740,14 @@ Package scrbase Info: activating english \indexname on input line 46.
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: 
-* h-part:(L,W,R)=(14.22636pt, 569.05515pt, 14.22636pt)
+* h-part:(L,W,R)=(0.0pt, 597.50787pt, 0.0pt)
 * v-part:(T,H,B)=(14.22636pt, 816.59412pt, 14.22636pt)
 * \paperwidth=597.50787pt
 * \paperheight=845.04684pt
-* \textwidth=569.05515pt
+* \textwidth=597.50787pt
 * \textheight=816.59412pt
-* \oddsidemargin=-58.04362pt
-* \evensidemargin=-58.04362pt
+* \oddsidemargin=-72.26999pt
+* \evensidemargin=-72.26999pt
 * \topmargin=-88.1561pt
 * \headheight=13.68748pt
 * \headsep=16.42499pt
@@ -1128,15 +1128,22 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 File: qr.png Graphic file (type png)
 <use qr.png>
 Package luatex.def Info: qr.png  used on input line 63.
-(luatex.def)             Requested size: 41.92743pt x 42.02806pt.
+(luatex.def)             Requested size: 44.0613pt x 44.16444pt.
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \hbox (badness 1377) in paragraph at lines 116--117
+[]\TU/HelveticaNeue(0)/b/n/9 Tem-per-aturmes-sung\TU/HelveticaNeue(0)/m/n/9 : []\TU/HelveticaNeue(0)/b/n/9 Kon-tak-t-basiert\TU/HelveticaNeue(0)/m/n/9 :[] (Wärmeaus-tausch) Thermo-
+ []
 
 <imu.png, id=2, 3055.415pt x 587.19376pt>
 File: imu.png Graphic file (type png)
 <use imu.png>
 Package luatex.def Info: imu.png  used on input line 123.
-(luatex.def)             Requested size: 279.52757pt x 53.71425pt.
+(luatex.def)             Requested size: 293.75394pt x 56.447pt.
+
+Underfull \hbox (badness 1648) in paragraph at lines 135--136
+[]\TU/HelveticaNeue(0)/b/n/9 Klas-si-fika-tion von Or-tungssys-te-men\TU/HelveticaNeue(0)/m/n/9 : []\TU/HelveticaNeue(0)/b/n/9 Satellite-Based\TU/HelveticaNeue(0)/m/n/9 :[] brauchen
+ []
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -1144,19 +1151,12 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 {c:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}<./qr.png><./imu.png>]
-Underfull \hbox (badness 1436) in paragraph at lines 204--205
-[]\TU/HelveticaNeue(0)/b/n/9 Re-li-a-bil-ity\TU/HelveticaNeue(0)/m/n/9 : Wahrschein-lichkeit, dass ein Sys-tem über ein best.
- []
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 4416) has occurred while \output is active []
 
- [2] [3
-
-] (./cheatsheet.aux)
+ [2] (./cheatsheet.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-10>
@@ -1165,18 +1165,18 @@ L3 programming layer <2026-01-10>
 
 Here is how much of LuaTeX's memory you used:
  20050 strings out of 476075
- 244179,1144653 words of node,token memory allocated
+ 244184,1144653 words of node,token memory allocated
  514 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 6 attribute, 58 glue_spec, 6 attribute_list, 1 write nodes
-   avail lists: 1:3,2:1928,3:630,4:775,5:1001,6:116,7:23513,8:29,9:877,10:18,11:1800,12:1
+   avail lists: 2:1929,3:554,4:777,5:1056,6:94,7:23966,8:29,9:826,10:19,11:1800,12:1
  42259 multiletter control sequences out of 65536+600000
- 67 fonts using 18033471 bytes
+ 67 fonts using 18033391 bytes
  113i,7n,105p,11229b,714s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2025/texmf-dist/fonts/opentype/public/euler-math/Euler-Math.otf><c:/texlive/2025/texmf-dist/fonts/opentype/public/euler-math/Euler-Math.otf><c:/Users/Smon/AppData/Local/Microsoft/Windows/Fonts/HelveticaNeueRoman.otf><c:/texlive/2025/texmf-dist/fonts/opentype/public/euler-math/Euler-Math.otf><c:/Users/Smon/AppData/Local/Microsoft/Windows/Fonts/HelveticaNeueLightItalic.otf><c:/Users/Smon/AppData/Local/Microsoft/Windows/Fonts/HelveticaNeueRoman.otf><c:/Users/Smon/AppData/Local/Microsoft/Windows/Fonts/HelveticaNeueBold.otf>
-Output written on cheatsheet.pdf (3 pages, 465751 bytes).
+Output written on cheatsheet.pdf (2 pages, 466437 bytes).
 
-PDF statistics: 67 PDF objects out of 1000 (max. 8388607)
- 36 compressed objects within 1 object stream
+PDF statistics: 64 PDF objects out of 1000 (max. 8388607)
+ 34 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 131072)
  1 words of extra memory for PDF output out of 10000 (max. 100000000)
 

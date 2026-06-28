@@ -1,5 +1,5 @@
 # Fdb version 4
-["lualatex"] 1782685709.68773 "d:/repos-jku/EPS/cheatsheet.tex" "cheatsheet.pdf" "cheatsheet" 1782685712.70829 0
+["lualatex"] 1782687455.54015 "d:/repos-jku/EPS/cheatsheet.tex" "cheatsheet.pdf" "cheatsheet" 1782687458.64567 0
   "C:/texlive/2025/texmf-var/luatex-cache/generic/fonts/otl/euler-math.luc" 1779713298.34089 417124 727433fd204e3d94c6f356ba4d9ab3bb ""
   "C:/texlive/2025/texmf-var/luatex-cache/generic/fonts/otl/helveticaneuebold.luc" 1782643722.5154 249164 60a0daf2de89e217a6fdb44e4838c64e ""
   "C:/texlive/2025/texmf-var/luatex-cache/generic/fonts/otl/helveticaneuebolditalic.luc" 1782643722.41667 232626 87cd62d5ca1f24ddd086eaa586eadd04 ""
@@ -7,7 +7,7 @@
   "C:/texlive/2025/texmf-var/luatex-cache/generic/fonts/otl/helveticaneueroman.luc" 1782643722.29667 248031 8aa7bb3f456bb7e709afab8ea76bf4c8 ""
   "C:/texlive/2025/texmf-var/luatex-cache/generic/fonts/otl/lmroman9-bold.luc" 1782643025.04169 128443 830f984607b5dc16de9f08061f21485e ""
   "C:/texlive/2025/texmf-var/luatex-cache/generic/fonts/otl/lmroman9-regular.luc" 1768866083.18027 127952 3d2a9f212ebdc4ca78f17ad1370c26e8 ""
-  "C:/texlive/2025/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc" 1782681058.22923 10449 85b97aef73a6c127a07ddadccfa6a5e0 ""
+  "C:/texlive/2025/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc" 1782686086.40737 11582 5c970701faef76e7027cdb1754e1234a ""
   "C:/texlive/2025/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz" 1782643674.57751 356613 1d5c8c2a8071de865a5415b4e4f15807 ""
   "c:/Users/Smon/AppData/Local/Microsoft/Windows/Fonts/HelveticaNeueBold.otf" 1782641942.77452 609908 b3ac1bd5e427f84b07373609c6e63d4a ""
   "c:/Users/Smon/AppData/Local/Microsoft/Windows/Fonts/HelveticaNeueLightItalic.otf" 1782641942.74947 214860 f7cb9cca893e7d934d10c8d02c89bfc6 ""
@@ -149,8 +149,8 @@
   "c:/texlive/2025/texmf-dist/tex/luatex/luaotfload/luaotfload.lua" 1768862570.04131 13566 16df94dd2de231b2bca0aaa0190941fe ""
   "c:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1768865658 5587484 54e52128b077943ac9ca58e7e27c6b8e ""
   "c:/texlive/2025/texmf-var/web2c/luahbtex/lualatex.fmt" 1768865799 5655263 26cf41c5fd7dd10b5eaab7fcca179db7 ""
-  "cheatsheet.aux" 1782685712.30368 68 fea7eea1a0d8a583c281a353f186aaaa "lualatex"
-  "d:/repos-jku/EPS/cheatsheet.tex" 1782685708.9978 25873 592bfc3fde300ebc903dd22bc00046b1 ""
+  "cheatsheet.aux" 1782687458.22987 68 c01c43be3301a04d69858e464df432c6 "lualatex"
+  "d:/repos-jku/EPS/cheatsheet.tex" 1782687454.78685 25698 74a07a343b5bc0e5afb042c95d99b622 ""
   "imu.png" 1782682092.3036 172166 31386721d925f5bd464025fb8d51b693 ""
   "qr.png" 1782648598.52587 329269 a4c4df6a6ba0daeed9784497bd01d03e ""
   (generated)

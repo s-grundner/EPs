@@ -6,7 +6,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[margin=5mm]{geometry}
+\usepackage[margin=0mm, top=5mm, bottom=5mm]{geometry}
 \usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{amsmath}
@@ -66,9 +66,9 @@
 \josip
 
 \begin{itemize}
-\item \keyword[ Radio Frequency Id.]{RFID} Identifikation per Funk; \trait{Einsatz} Logistik, Zahlung, Zutritt. \trait{Komponenten} Transponder, Reader. \trait{Modi} Full-/Half-Duplex. \trait{Format} \emph{EPC}.
-\keyword[ Electronic Product Code (96Bit)]{EPC} Identifikation von Objekt-\emph{instanzen}; mit RFID. Struktur (G-Format): Header, EPC-Manager, Object Class, Serial Number.
-\keyword[ Near Field Communication]{NFC} RFID-Basis; \trait{Def.} Frequenz \SI{13.56}{\mega\hertz}, Abstand \SI{20}{\centi\meter}.
+	\item \keyword[ Radio Frequency Id.]{RFID} Identifikation per Funk; \trait{Einsatz} Logistik, Zahlung, Zutritt. \trait{Komponenten} Transponder, Reader. \trait{Modi} Full-/Half-Duplex. \trait{Format} \emph{EPC}.
+	\keyword[ Electronic Product Code (96Bit)]{EPC} Identifikation von Objekt-\emph{instanzen}; mit RFID. Struktur (G-Format): Header, EPC-Manager, Object Class, Serial Number.
+	\keyword[ Near Field Communication]{NFC} RFID-Basis; \trait{Def.} Frequenz \SI{13.56}{\mega\hertz}, Abstand \SI{20}{\centi\meter}.
 
 	\josip
 
@@ -95,7 +95,7 @@
 	\keyword{DNA} Vergleich von DNA-Abschnitt, 1:1 \& 1:N. \vorteil{sehr genau, lebenslang konstant}. \nachteil{langsam, invasiv, Zwillinge, DNA-Speicherung Umstritten}.
 
 	\josip
-	
+
 	\item \keyword{Stimme} Vergleicht live mit Stimmenmodell. misst Tonhöhe, Tonfall, Ton. abhängig von Physiologie des Stimmtrakts. Verwendung bestehender Audiogeräte. \nachteil{Beeinflussbar von Rauschen, Krankheit, Stress}.
 	\item \keyword[ Gait Recognition]{Gangart} Identifiziert basierend auf Körperform und Gangart. \vorteil{messbar von über 50m, auch von hinten, funktioniert gut in schlechten bedingungen. Sehr schwer Identifkation zu fälschen}.
 \end{itemize}
@@ -195,9 +195,10 @@
 
 \begin{itemize}
 	\item \keyword{Performance} Effizienz des Systems (Berechnungen), Antwortzeiten, Datendurchsatz ($\frac{Bit}{s}$), Verarbeitungsgeschw. ($\frac{Inst}{s}$), Skalierb. \trait{Formeln} $t=N\frac{C}{f}, P=I\frac{N}{N}, C=\frac{1}{I}$ (N=num. of executions; C=Cycles per Instr.)
-	\item \keyword{Real-Time} Korrektheit auch abhängig von Zeitpunkt der Ausgabe; \trait{Hard} Verpassen der Deadline \textarr Totaler System Ausfall; Resultat MUSS rechtzeitig; \trait{Anw.} Airbags, Herzschrittmacher, Bahnsteuerung; \trait{Soft}: Verpassen der Deadline \textarr kein totales Versagen; Leistungsabfall und Qualitätseinbußen; \trait{Anw.} Streaming, Gaming.
+	\item \keyword{Real-Time} Korrektheit auch abh. von Zeitpunkt der Ausgabe; \trait{Hard} Verpassen der Deadline \textarr Totaler Ausfall; Resultat MUSS rechtzeitig; \trait{Anw.} Airbags, Herzschrittmacher, Bahnsteuerung; \trait{Soft}: Verpassen der Deadline \textarr kein totales Versagen; Leistungsabfall und Qualitätseinbußen; \trait{Anw.} Streaming, Gaming.
 	\item \keyword{Safety} Fähigkeit eines Systems, keinen Schaden zu verursachen, auch bei Fehlern; Malign / Benign: Gefährlich \& Kritisch, kann zu Schaden führen (Airplane crash) / Unkritisch, beeinträchtigt nicht die Sicherheit; Fail-Safe: Bei Fehler/Ausfall 	\textarr  System schaltet in einen sicheren Zustand \textarr kein Schaden; \trait{Anw.} Zug Bremsung, Not-Aus-Schalter;
-	\item \keyword{Availability} Wahrsch., dass Syste, zu einem gegebenen Zeitpunkt funktionsbereit ist; $A = \frac{MTTF}{MTBF}=\frac{MTTF}{MTTF + MTTR}$. \keyword{Trade-Off} Safety vs. Availability; Sicheres Abschalten bei Fehlern und Weiterlaufen/schneller Wiederaufsatz trotz Fehler \textarr Konflikt
+	\item \keyword{Availability} Wahrsch., dass Syste, zu einem gegebenen Zeitpunkt funktionsbereit ist; $A = \frac{MTTF}{MTBF}=\frac{MTTF}{MTTF + MTTR}$.
+	\item \keyword{Trade-Off} Safety vs. Availability; Sicheres Abschalten bei Fehlern und Weiterlaufen/schneller Wiederaufsatz trotz Fehler \textarr Konflikt
 	\item \keyword{Maintainability} Maß, wie einfach, schnell und kostengünstig ein System analyisiert, modifiziert, repariert, erweitert werden kann (nach benign failure), Fehlerbehebung, Updates, Dokumentation, $MTTR$;
 	\item \keyword{Risk} Wahrscheinlichkeit, dass ein unerwünschtes Ereignis eintritt \& die Auswirkung (Schaden) auf System; Hardwarefehler; Sicherheitslücken;
 	\item \keyword{Failure} sichtbares Fehlverhalten des Systems; Fault 	\textarr  Error 	\textarr  Failure; Fehlerrate $\lambda = \frac{1}{MTTF}$; Fehlertoleranz, Testing, Fail-Safe-Design; 
@@ -217,12 +218,8 @@
 
 	\item \keyword{logische Uhr} “schwache Synchronisation”; keine globale physik. Uhr; zählt Ereignisse und sychronisiert sich bei Kommunikation \textarr Reihenfolgensicherung; Lamport Algo.: Jeder Knoten hat lokale clocki; Bei Ausführung ein lok. Aktion / Sende-Aktion durch Knoten i \textarr clocki + 1; Jede Nachricht hat Zeitstempel tm (Uhrzeit des Senders); wenn Knoten zu seiner lokalen Zeit clocki(t) Nachricht empfägt, so stell er seine lok. Uhr auf $\max(clocki(t)), t_m + 1)$ vor. bei gleichz. Eintreffen von zwei Nachrichten \textarr Knotennumer als ``Nachkommawert'' angehängt.
 	\item \keyword{Vektorzeit} Darstellung kausaler Beziehung. zw. Ereignissen in verteilten Systemen; Jeder Prozess führt einen Vektor-Zeitstempel. \trait{Anw.} Debugging, Leistungsanalyse.
-
-	\item \keyword{Globale Zeit} Koordination verteiler Prozesse; Sychronisierung; Reasonableness Condition: Empfange Zeitangabe nur dann akzeptabel, wenn Antwortzeit klein genug ist, d.h. innerhalb eines vernünftigen Intervalls liegt; Offset zweier Uhren gemessen in Mikroticks kleiner als Anz. der Mikroticks zw. zwei Ticks der globalen Uhr ist;
-
-	
-	\item \keyword{Interne Synch.} De/Zentral; keine externe Referenzuhr; ``mit/ohne Masteruhr''; Masteruhr sendet periodische Zeitmeldungen an andere Knoten \trait{Phase1} Alle Knoten sammeln Zeitinformation von anderen Knoten. \trait{Phase2} jeder Knoten berechnet aus Gesamtinformation Korrekturwert für lok. Uhr. \trait{Phase3} lokale Uhren werden gestellt. \trait{Algorithmus} Christiansen (jeder Knoten sendet alle pi/2p Sek. Nachricht an Zeit-Server und erhaltet von dort glob. Zeit). Berkley Unix (Deamon-Prozess sammelt period. lok. Zeit)
-
+	\keyword{Globale Zeit} Koordination verteiler Prozesse; Sychronisierung; Reasonableness Condition: Empfange Zeitangabe nur dann akzeptabel, wenn Antwortzeit klein genug ist, d.h. innerhalb eines vernünftigen Intervalls liegt; Offset zweier Uhren gemessen in Mikroticks kleiner als Anz. der Mikroticks zw. zwei Ticks der globalen Uhr ist;
+	\keyword{Interne Synch.} De/Zentral; keine externe Referenzuhr; ``mit/ohne Masteruhr''; Masteruhr sendet periodische Zeitmeldungen an andere Knoten \trait{Phase1} Alle Knoten sammeln Zeitinformation von anderen Knoten. \trait{Phase2} jeder Knoten berechnet aus Gesamtinformation Korrekturwert für lok. Uhr. \trait{Phase3} lokale Uhren werden gestellt. \trait{Algorithmus} Christiansen (jeder Knoten sendet alle pi/2p Sek. Nachricht an Zeit-Server und erhaltet von dort glob. Zeit). Berkley Unix (Deamon-Prozess sammelt period. lok. Zeit)
 	\item \keyword{Externe Synch.} Synch. lok. Uhren mit externer Refernzuhr (UTC, GPS, NTP-Server); Absolute Zeitgenauigkeit; GPS: Nanosekunden; NTP 1-50ms; Internet Synch. mit UTC; Mechanismen zur Vermeidung von gr. Verzögerungen; redundate Server; Serverhierarchien; UDP; Multicast; Prinzip: Symmetrischer Modus; Server tauschen paarweise Zeitinfos aus und berechnen dann neue Zeit; liefert best Genauigkeit, ist aber aufwendig; Verfahren: Algo. nach Christian/Aghili/Strong;
 \end{itemize}
 
@@ -230,31 +227,32 @@
 
 \begin{itemize}
 	\item \keyword{Allgemein} Regelt die Reihenfolge und Zuweisung von Prozessen auf Resourcen (Einhaltung von Deadlines); aktive (CPU)/passive Resourcen; Rahmenbedingungen müssen eingehalten werden;
-	\item \keyword{Arten von Prozessen \& Scheduler: periodisch} wiederholt sich regelmäßig; aperiodisch: kein festes Intervall; dynamisch/statische; nicht-/unterbrechende; zentral (eine CPU) /dezentral (mehrere);
+	\keyword{Arten von Prozessen \& Scheduler} periodisch/aperiodisches intervall, dynamisch/statische; nicht-/unterbrechende; zentral (eine CPU)/dezentral (mehrere);
 	\item \keyword{Zeitgesteuert/Prioritätsgesteuert} Zeitp. werden vorab festgelegt; nutzt period. Timer; Scheduler wird bei Ablauf aktiviert; unf exibel; / reagieren dynamisch auf Systemereignisse (neue Tasks verfügbar); CPU niemals untätig, wenn es Aufgaben gibt; Prioritäten werden Task zugeweisen \textarr Schedule wähle höchste; f exibel und reaktiver
-	\item \keyword{Rate Monotonic} statische, fixed Priority; kürzere Periode = höhere Priorität; alle Prozesse mit harten Deadlines sind periodisch; nicht unterbrechend; Auslastung:
-	\item \keyword{Utilization} prozentuelle Auslastung der CPU durch die Aufgaben: Formel: U = Summe aller Prozesse… Ausführungszeit / Periode;
-	\item \keyword{Utilization Bound} Gibt an, bis zu welchem Auslastungsgrad RMS grantiert funktioniert; Formel: $U \leq B: B = n(\sqrt[n]{2} - 1)$, \textarr RMS garantiert rechtz. Ausführ.; sonst keine Garantie, aber evtl. trz. planbar
-	\item \keyword[ Earliest Deadline First]{EDF} dynamisch. nächste Deadline: $\uparrow$ Priorität.
-	\item \keyword{Least Laxity First} unterbrechend. $Laxity = t_\text{Deadline} - t_{\text{bis Deadline}} - t_{\text{restl. Ausführzeit}}$. geringe Laxity = $\uparrow$Priorität; Praxis Tabelle: t, T1 Rest, T1, T2 Rest, T2, T3 Rest, T3, läuft aktuell; Schedule: ablesbar an “t” und “läuft aktuell”; \trait{Laxity Diagramm} jeder Zeit (t) wird die entsprechende Laxity zugewiesen \textarr dann erstellte Punkte für jeden Task verbinden \textarr Diagramm mit Linien.
+	\keyword{Rate Monotonic} statische, fixed Priority; kürzere Periode = höhere Priorität; alle Prozesse mit harten Deadlines sind periodisch; nicht unterbrechend; Auslastung:
+	\keyword{Utilization} prozentuelle Auslastung der CPU durch die Aufgaben: Formel: $U = \sum \frac{t_{exe}}{t_{period}}$;
+	\keyword{Utilization Bound} Gibt an, bis zu welchem Auslastungsgrad RMS grantiert funktioniert; Formel: $U \leq B: B = n(\sqrt[n]{2} - 1)$, \textarr RMS garantiert rechtz. Ausführ.; sonst keine Garantie, aber evtl. trz. planbar
+	\keyword[ Earliest Deadline First]{EDF} dynamisch. nächste Deadline: $\uparrow$ Priorität.
+	\keyword{Least Laxity First} unterbrechend. $Laxity = t_\text{Deadline} - t_{\text{bis Deadline}} - t_{\text{restl. Ausführzeit}}$. geringe Laxity = $\uparrow$Priorität; Praxis Tabelle: t, T1 Rest, T1, T2 Rest, T2, T3 Rest, T3, läuft aktuell; Schedule: ablesbar an “t” und “läuft aktuell”; \trait{Laxity Diagramm} jeder Zeit (t) wird die entsprechende Laxity zugewiesen \textarr dann erstellte Punkte für jeden Task verbinden \textarr Diagramm mit Linien.
 \end{itemize}
 
 \section{Concurrent Models of Execution: Petri Nets}
 
 \begin{itemize}
 
-	\item \keyword{Inzidenzmatrix} $A=\{a_{t,p}\}$ -x für Input einer Transition; +x für den Output einer Transition. \keyword{T-Invariante} $A^Tx=0$. \trait{Bedeutung} $x$-Vektor gibt an, welche Transitionen wie oft gefeuert werden müssen, damit das System wieder zur Startpos. kommt. \keyword{P-Invariate} $Ay = 0$. \trait{Bedeutung} Bei jeder erlaubten Schaltfolge bleibt die Gesamtanz. gewichteter Token in bestimm. Stellen konstant \textarr wird nicht verbraucht.
-	\item \keyword{Erreichbarkeitsgraph} Starte mit $M_0$. Prüfe, ob jede Transition aktivierbar. Bsp.: $M_1 = M_0 + T_0$. am Ende soll Zyklus erreicht.
-	\item \keyword{Home State} ist, wenn von allen erreichbaren Markierungen aus wieder erreichbar ist. zyklisch. rückführbar, verlustfrei.
-	\item \keyword{Live} Kann Transition in mind. einem weiteren Zustand wieder feuern?
-	\item \keyword{Bounded} In keiner erreichb. Mark. gibt es mehr als x Tokens pro Stelle
-	\item \keyword{Safe} Wenn in jeder erreichb. Mark. keine Stelle mehr als ein T enthält;
-	\item \keyword{Conservativeness} Gewichtet Summe bzgl. einer Stellenmenge {P1, P2} bleibt in jeder erreichbaren Markierung konstant (z.B.: Summe: 2);
-	\item \keyword{State Machine} Jede Transition hat genau eine eingeh. \& ausgeh. Kante
-	\item \keyword{Marked Graph} Jede Stelle hat genau eine eingeh. \& ausgeh. Kante
-	\item \keyword{Conf ict-Free Net} Wenn von jeder Stelle nur eine Transition ab geht
-	\item \keyword{Free Choice Net} Alle Transitionen mit mehreren eingeh. Kanten erhalten diese ausschließlich von Stellen, die nur auf sie zeigen
-	\item \keyword{General Net} Keine Einschränkungen; immer erfüllt. semi-markov; isomorphic; recurrence equations
+	\item \keyword{Inzidenzmatrix} $A=\{a_{t,p}\}$ -x für Input, +x für Output einer Transition. \item \keyword{T-Invariante} $A^Tx=0$. \trait{Bedeutung} $x$-Vektor gibt an, welche Transitionen wie oft gefeuert werden müssen, damit das System wieder zur Startpos. kommt. 
+	\keyword{P-Invariate} $Ay = 0$. \trait{Bedeutung} Bei jeder erlaubten Schaltfolge bleibt die Gesamtanz. gewichteter Token in bestimm. Stellen konstant \textarr wird nicht verbraucht.
+	\keyword{Erreichbarkeitsgraph} Starte mit $M_0$. Prüfe, ob jede Transition aktivierbar. Bsp.: $M_1 = M_0 + T_0$. am Ende soll Zyklus erreicht.
+	\keyword{Home State} ist, wenn von allen erreichbaren Markierungen aus wieder erreichbar ist. zyklisch. rückführbar, verlustfrei.
+	\keyword{Live} Kann Transition in mind. einem weiteren Zustand wieder feuern?
+	\keyword{Bounded} In keiner erreichb. Mark. gibt es mehr als x Tokens pro Stelle
+	\keyword{Safe} Wenn in jeder erreichb. Mark. keine Stelle mehr als ein T enthält;
+	\keyword{Conservativeness} Gewichtet Summe bzgl. einer Stellenmenge {P1, P2} bleibt in jeder erreichbaren Markierung konstant (z.B.: Summe: 2);
+	\keyword{State Machine} Jede Transition hat genau eine eingeh. \& ausgeh. Kante
+	\keyword{Marked Graph} Jede Stelle hat genau eine eingeh. \& ausgeh. Kante.
+	\keyword{Conflict-Free Net} Wenn von jeder Stelle nur eine Transition ab geht
+	\keyword{Free Choice Net} Alle Transitionen mit mehreren eingeh. Kanten erhalten diese ausschließlich von Stellen, die nur auf sie zeigen
+	\keyword{General Net} Keine Einschränkungen; immer erfüllt. semi-markov; isomorphic; recurrence equations
 \end{itemize}
 
 \end{document}
