@@ -1,0 +1,142 @@
+\documentclass[
+	a4paper,
+	twocolumn,
+	9pt
+]{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% \usepackage[document]{ragged2e}
+\usepackage[margin=5mm]{geometry}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{xfrac}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fontspec}
+\setmainfont{HelveticaNeue}
+\setitemize{
+	nolistsep,
+	noitemsep,
+	leftmargin=0pt
+}
+
+\newcommand{\crule}[1]{
+\noindent
+\hrulefill\quad\textbf{#1}\quad\hrulefill%
+}
+
+\newcommand{\keyword}[2][]{{\textbf{#2}\textit{#1}:}}
+\newcommand{\trait}[1]{{\color{CadetBlue}\textbf{#1}:}}
+
+\newcommand{\josip}{\vspace{2pt}\hrule\vspace{2pt}}
+
+\renewcommand{\section}[1]{{\color{BrickRed}\crule{#1}}}
+\newcommand{\vorteil}[1]{{\color{OliveGreen}#1}}
+\newcommand{\nachteil}[1]{{\color{Sepia}#1}}
+\newcommand{\textarr}{$\rightarrow$ }
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\sloppy
+
+\section{Identification}
+
+\begin{itemize}
+	\item \keyword{Optical Codes} Barcode, QR, Aztec, PDF417
+	\item \keyword{Barcode} Konstrast zw. Lücken und Strichen; \trait{Datenformat} UPC.
+	\item \keyword[ Universal Product Code]{UPC} Identifikation von Produktklassen \trait{Verwendung} Produktverfolgung, Automatisierung von Kassen und War- ensystemen, Fehlerreduktion, Effizienzsteigerung. \vorteil{einfach, günstig, zuverlässig}. \nachteil{begrenzte daten, keine individuelle identifizierung.}
+\end{itemize}
+
+\begin{minipage}{.74\linewidth}
+\begin{itemize}
+	\item \keyword[ Quick Response]{QR}: 2D-matrix. \trait{Verwendung} Text, URLs. \vorteil{mehr Daten (max. 2953 Bytes)}.
+	
+	\trait{Codierung} 
+	{\color{Bittersweet}Finder patterns,}
+	{\color{VioletRed}Alignment pattern,}
+	{\color{Cyan}Timing pattern,}
+	{\color{Dandelion}Format info,}
+	{\color{YellowGreen}Data,}
+	{\color{Orchid}Error correction.}
+
+	\trait{Decodierung} Kamera erkennt ausrichtung, Datenbits lesen, Fehlerkorrektur anwenden.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.23\linewidth}
+	\includegraphics[width=\linewidth]{qr.png}
+\end{minipage}
+
+\josip
+
+\begin{itemize}
+	\item \keyword[ Radio Frequency Id.]{RFID} Identifikation durch Funkwellen. \trait{Anwendung} Logistik, Zahlung, Zutritt. \trait{Komponenten} Transponder (Datenspeicher [SRAM, EEPROM, FRAM], Antenne), Reader (Energieversorgung, Antenne, Schnittstelle). \trait{Modi} Full-/Half-Duplex (\si{\byte\per\second} bis \si{\kilo\byte\per\second}). \trait{Datenformat} \emph{EPC}.
+	\item \keyword[ Electronic Product Code (96Bit)]{EPC} Identifikation von Objekt \emph{instanzen}. Verwendet mit RFID. Struktur (G-Format): Header (8), EPC Manager (28), Object Class (24), Serial Number (36)
+	\item \keyword[ Near Field Communication]{NFC} Hardwaretechnologie basis für RFID. \trait{Definiert} Frequenz (\SI{13.56}{\mega\hertz}), Abstand zwischen Transponder und Reader (\SI{20}{\centi\meter}).
+
+	\josip
+
+	\item \keyword{Smartdust} Sensornetzwerk aus mikr. kleinen MEMS-Sensoren (sog. \emph{Motes}). Messung von physikalischen Größen: Licht, Temp, Vibration, Magnetfeld, Chemische Stoffe. \trait{Komponenten} Sensor, ADC, DSP, Übertragungssystem, Versorgung (Batterie, Passive Energy Harvesting [Photovoltaik, Thermisch, Mechanisch/Kinetisch, Elektromagnetisch])
+\end{itemize}
+
+\section{Authentication}
+
+\begin{itemize}
+	\item \keyword{3-Wege} Besitz, Biometrie (Physiologisch, Verhalten), Wissen
+	\item \keyword{Biometrie} \trait{Physiologisch} Fingerabdruck, Gesicht, Hand, DNA, Iris, Ohrwaschl. \trait{Verhalten} Gang-Art, Unterschrift, Sprache.
+	\item \keyword{Herausforderungen} \emph{Intra}-Class Var.: Gleiche Person sieht anders aus. \emph{Inter}-Class Var.: Unterschiedliche Personen sehen gleich aus.
+	\item \keyword{Kriterien} Universalität, Einzigartigkeit, Permanenz, Erfassbarkeit, Ak-zeptanz, Performance, Umgehung. \trait{1:1} Prüft, ob man genau diese Person ist. \trait{1:N} Prüft, ob man zu einer Gruppe von Personen angehört.
+	\item \keyword{Performance} $FRR$ (False Rejection Rate) valid users rejected (\%); $FAR$ (False Acceptance rate) impostors accepted (\%); $EER$ (Equal Error Rate) Punkt andem $FRR = FAR$ (optimales Threshold).
+
+	\josip
+
+	\item \keyword{Fingerabdruck} \trait{Minutien basiert} Beginn/Endung/Verzweigungen von Fingerlinien (Mapping). \trait{Muster basiert} Richtet Bilder aus und überlagert sie \textarr Ähnlichkeit messen. \trait{Sensor} Optisch, Kapazitiv.
+	\item \keyword{Gesicht} Analysiert Geometrie des Gesichts und Distanzen zwischen Features. \trait{Algorithmen} Local feature analysis, Eigenfaces, Neural Networks. \trait{Sensor} Kamera, Thermal. \nachteil{Beeinflusst von Licht, Brillen, Bart oder Ausdruck}.
+	\item \keyword{Ohr} einzigartig. ändert sich nicht (bis 99,6\%); \trait{Algorithmen} Local feature analysis, Image ray transform
+	\item \keyword{Iris} Scannt die textur des Rings um die pupille. 1:1 \& 1:N. \trait{Sensor} Near Infrared. \vorteil{Lebenslänglich stabil, sehr Akkurat}. \nachteil{Funktioniert evtl. nicht bei Augenkrankheiten.}
+	\item \keyword{Retinal} Scannt das Ader-Muster der Netzhaut. 1:1 \& 1:N. \vorteil{Sehr Sicher, akkurat}. \nachteil{Unangenehm/intrusiv wegen hellem Licht}.
+	\item \keyword[ Palmar Surface]{Handfläche} Ader-Muster, Handgeometrie (Fingerlänge, Größe, Form), Fingerabdrücke. 1:1 \& 1:N.
+	\item \keyword{DNA} Vergleich von DNA-Abschnitt, 1:1 \& 1:N. \vorteil{sehr genau, lebenslang konstant}. \nachteil{langsam, invasiv, Zwillinge, DNA-Speicherung Umstritten}.
+
+	\josip
+	
+	\item \keyword{Stimme} Vergleicht live mit Stimmenmodell. misst Tonhöhe, Tonfall, Ton. abhängig von Physiologie des Stimmtrakts. Verwendung von bereits bestehenden Audiogeräten. \nachteil{Beeinflussbar von Hintergrundgeräuschen, Krankheit, Stress}.
+
+	\item \keyword[ Gait Recognition]{Gangart} Identifiziert basierend auf Körperform und Gangart. \vorteil{messbar von über 50m, auch von hinten, funktioniert gut in schlechten bedingungen. Sehr schwer Identifkation zu fälschen}.
+\end{itemize}
+
+\section{Sensoren}
+
+\begin{itemize}
+	\item \keyword{Sensor} Umwandlung physikalischer Größen in elektrische Signale.
+	\includegraphics[width=\linewidth]{sensor.png}
+	\trait{Passiv} Elektrisches Signal wird nur mit Energie der phys. Messgröße generiert. \trait{Aktiv} Signalverstärkung mittels externer Versorgung. 
+	\item \keyword{physikalische Effekte} Induktion (Veränderndes Magnetfeld induziert elektrische Spannung), Hall-Effekt, Photoelektrischer Effekt (Änderung der Leitfähigkeit von Halbleitern) Piezoelektrischer Effekt (Mech. Verformung von Kristallgitter \textarr Elektr. Ladungsverscheibung.)
+	
+	\josip
+
+	\item \keyword{Lichtmessung} \trait{Photodiode/-transistor} Beim Einfall von Photonen werden freie Elektronen vom Valenz- ins Leitungsband gehoben. Bandabstand verändert sich und damit die Vorwärtsspannung der Diode. \trait{Photoresistor} Widerstand sinkt bei Lichteinfall. Chemischer Prozess z.B. in Cadmium Sulfid (CdS). \trait{IR Sensor} misst Infrarot-Licht und Wärmestrahlung.
+	
+	\item \keyword{Temperaturmessung} \trait{Kontaktbasiert} (Wärmeaustausch)  Thermo-resistiver Effekt in Metallen: $R(\vartheta) = R_0(1+\alpha(\vartheta - \vartheta_0) + \beta(\vartheta - \vartheta_0)^2)$. $\alpha,\beta$ Materialparameter. \trait{Berührungslos} IR-Photodiode. Gegenstände mit temp. $>\SI{0}{\kelvin}$ strahlen auch in völliger Dunkelheit Photonen aus (Wärmestrahlung).
+	
+	\item \keyword[ Schalldruck (Akustik), Druck in Flüssigkeiten]{Druckmessung} Kraftmessung auf Fläche einer Membran. Druck $p=\frac{F}{A}$. \trait{Resistiv} Kohleschicht; Widerstand verändert sich bei Verformung. \trait{Kapazitiv} Zwei Kondensatorplatten, eine beweglich. Druck verändert Plattenabstand $d$ und damit die Spannung $U\propto d$ (Anw. Audio). \trait{Piezoelektrisch} Druck verschiebt Ladungen im Kristall (Anw. Medizin).
+	\item \keyword{Accelerometer} Misst Beschleunigung einer Masse entlang einer Achse über Feder-Masse-Dämpfer System. \trait{Aufbau} Feder hält Masse (Proof Mass) \& liefert Rückstellkraft. Dämpfer redudziert Schwingung. Gravitation muss subtrahiert werden. \trait{Resisitiv} Dehnung verändert Widerstand \textarr Spannung (Airbag). \trait{Kapazitiv} Plattenabstand ändert sich durch Bewegung \textarr Spannung (Smartphones), \trait{Piezoelektrisch} Kristall verschiebt Ladung bei Beschl. \trait{Fiber Optic} Lichtmenge in Glasfaser ändert sich bei Bewegung \textarr proportional zu Beschl.
+	\item \keyword[ Winkelmessung]{Gyroskop} Messung von Winkelgeschwindigkeiten -> Integration ergibt Winkel; kleine schwingende Masse, abgelenkt durch Coriolois-Kraft bei Drehung (Kapazitätsänderung -> el. Signal); Anw: Lageerkennung, Navigation, TiltSensor;
+	\item \keyword[ Inertial Measurement Unit]{IMU}
+
+	\josip
+
+	\item \keyword{Frequenzfilter} Hoch-, Tief-, Bandpass
+\end{itemize}
+
+\section{Lokalisierung}
+
+\section{Nonfunctional System Characteristics}
+
+\section{Scheduling}
+
+\section{Concurrent Models of Execution: Petri Nets}
+
+\end{document}
