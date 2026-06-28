@@ -10,6 +10,8 @@
 % \usepackage[document]{ragged2e}
 \usepackage[margin=5mm]{geometry}
 \usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amsfonts}
 \usepackage{siunitx}
 \usepackage{xfrac}
 \usepackage{graphicx}
@@ -72,7 +74,7 @@
 \josip
 
 \begin{itemize}
-	\item \keyword[ Radio Frequency Id.]{RFID} Identifikation durch Funkwellen. \trait{Anwendung} Logistik, Zahlung, Zutritt. \trait{Komponenten} Transponder (Datenspeicher [SRAM, EEPROM, FRAM], Antenne), Reader (Energieversorgung, Antenne, Schnittstelle). \trait{Modi} Full-/Half-Duplex (\si{\byte\per\second} bis \si{\kilo\byte\per\second}). \trait{Datenformat} \emph{EPC}.
+	\item \keyword[ Radio Frequency Id.]{RFID} Identifikation durch Funkwellen. \trait{Anw.} Logistik, Zahlung, Zutritt. \trait{Komponenten} Transponder (Datenspeicher [SRAM, EEPROM, FRAM], Antenne), Reader (Energieversorgung, Antenne, Schnittstelle). \trait{Modi} Full-/Half-Duplex (\si{\byte\per\second} bis \si{\kilo\byte\per\second}). \trait{Datenformat} \emph{EPC}.
 	\item \keyword[ Electronic Product Code (96Bit)]{EPC} Identifikation von Objekt \emph{instanzen}. Verwendet mit RFID. Struktur (G-Format): Header (8), EPC Manager (28), Object Class (24), Serial Number (36)
 	\item \keyword[ Near Field Communication]{NFC} Hardwaretechnologie basis für RFID. \trait{Definiert} Frequenz (\SI{13.56}{\mega\hertz}), Abstand zwischen Transponder und Reader (\SI{20}{\centi\meter}).
 
@@ -113,7 +115,7 @@
 	\item \keyword{Sensor} Umwandlung physikalischer Größen in elektrische Signale.
 	\includegraphics[width=\linewidth]{sensor.png}
 	\trait{Passiv} Elektrisches Signal wird nur mit Energie der phys. Messgröße generiert. \trait{Aktiv} Signalverstärkung mittels externer Versorgung. 
-	\item \keyword{physikalische Effekte} Induktion (Veränderndes Magnetfeld induziert elektrische Spannung), Hall-Effekt, Photoelektrischer Effekt (Änderung der Leitfähigkeit von Halbleitern) Piezoelektrischer Effekt (Mech. Verformung von Kristallgitter \textarr Elektr. Ladungsverscheibung.)
+	\item \keyword{physikalische Effekte} Induktion (Veränderndes Magnetfeld induziert elektrische Spannung), Hall-Effekt, Photoelektrischer Effekt (Änderung der Leitfähigkeit von Halbleitern) Piezoelektrischer Effekt (Mechanische Verformung von Kristallgitter \textarr Ladungsverscheibung.)
 	
 	\josip
 
@@ -121,22 +123,161 @@
 	
 	\item \keyword{Temperaturmessung} \trait{Kontaktbasiert} (Wärmeaustausch)  Thermo-resistiver Effekt in Metallen: $R(\vartheta) = R_0(1+\alpha(\vartheta - \vartheta_0) + \beta(\vartheta - \vartheta_0)^2)$. $\alpha,\beta$ Materialparameter. \trait{Berührungslos} IR-Photodiode. Gegenstände mit temp. $>\SI{0}{\kelvin}$ strahlen auch in völliger Dunkelheit Photonen aus (Wärmestrahlung).
 	
-	\item \keyword[ Schalldruck (Akustik), Druck in Flüssigkeiten]{Druckmessung} Kraftmessung auf Fläche einer Membran. Druck $p=\frac{F}{A}$. \trait{Resistiv} Kohleschicht; Widerstand verändert sich bei Verformung. \trait{Kapazitiv} Zwei Kondensatorplatten, eine beweglich. Druck verändert Plattenabstand $d$ und damit die Spannung $U\propto d$ (Anw. Audio). \trait{Piezoelektrisch} Druck verschiebt Ladungen im Kristall (Anw. Medizin).
+	\item \keyword[ Schalldruck (Akustik), Druck in Flüssigkeiten]{Druckmessung} Kraftmessung auf Fläche einer Membran. Druck $p=\frac{F}{A}$. \trait{Resistiv} Kohleschicht; Widerstand verändert sich bei Verformung. \trait{Kapazitiv} Zwei Kondensatorplatten, eine beweglich. Druck verändert Plattenabstand $d$ und damit die Spannung $U\propto d$ (\trait{Anw.} Audio). \trait{Piezoelektrisch} Druck verschiebt Ladungen im Kristall (\trait{Anw.} Medizin).
+
 	\item \keyword{Accelerometer} Misst Beschleunigung einer Masse entlang einer Achse über Feder-Masse-Dämpfer System. \trait{Aufbau} Feder hält Masse (Proof Mass) \& liefert Rückstellkraft. Dämpfer redudziert Schwingung. Gravitation muss subtrahiert werden. \trait{Resisitiv} Dehnung verändert Widerstand \textarr Spannung (Airbag). \trait{Kapazitiv} Plattenabstand ändert sich durch Bewegung \textarr Spannung (Smartphones), \trait{Piezoelektrisch} Kristall verschiebt Ladung bei Beschl. \trait{Fiber Optic} Lichtmenge in Glasfaser ändert sich bei Bewegung \textarr proportional zu Beschl.
-	\item \keyword[ Winkelmessung]{Gyroskop} Messung von Winkelgeschwindigkeiten -> Integration ergibt Winkel; kleine schwingende Masse, abgelenkt durch Coriolois-Kraft bei Drehung (Kapazitätsänderung -> el. Signal); Anw: Lageerkennung, Navigation, TiltSensor;
-	\item \keyword[ Inertial Measurement Unit]{IMU}
 
-	\josip
-
-	\item \keyword{Frequenzfilter} Hoch-, Tief-, Bandpass
+	\item \keyword[ Winkelmessung]{Gyroskop} Messung von Winkelgeschwindigkeiten  Integration über Zeit ergibt Winkel. Kleine Schwingende Masse, abgelenkt durch Coriolis-Kraft bei Drehung. \trait{Anw.} Lageerkennung, Navigation, TiltSensor
+	
+	\item \keyword[ Inertial Measurement Unit]{IMU} Sensorpaket zur Messung von Bewegung und Lage im Raum. \trait{Komponenten} Accelerometer, Gyroskop (\& Magnetometer). 6-Freiheitsgrade: Rotation und Translation von xyz.
+	\includegraphics[width=\linewidth]{imu.png}
+	\item \keyword{Magnetometer} Misst Stärke \& Richtung des Magnetfelds \trait{Output} magn. Nordvektor \textarr wichtig für Richtung und Kompassfunktion
 \end{itemize}
 
 \section{Lokalisierung}
 
+\begin{itemize}
+	\item \keyword{Arten} \trait{Absolut} GPS \textarr Position via Längengrad, Breitgrangrad, Höhe; \trait{Relativ} zu fixed Radio-Beacons (Trilateration) \trait{Symbolisch} abstrakt, z.B. Adresse, Ortsbeschreibung.
+	\item \keyword{Relevant} Orientation (Rollen, Nicken, Gieren). Geschwindigkeit.
+	\item \keyword{Positioning/Tracking} \trait{Tracking} Positionierungssystem (Smartpho-ne) bestimmt seine eigene Position. \trait{Postioning} Sensorennetzwerk (Kamera) verfolgt/bestimmt Position von anderen Objekten.
+	\item \keyword{Locationsensors Kategorien} \trait{Physisch} echte Position durch Infrastruktur (GPS, Satelliten); \trait{Virtuell} aus digitalen Infos (IP-Adresse) \trait{Logisch} Kombination mit Datenbank (Raumname aus Funklokalisierung)
+	\item \keyword{Location Sensing Techniken} Lateration, Angulation, Scene Analysis
+	\item \keyword{Klassifikation von Ortungssystemen} \trait{Satellite-Based} brauchen Sichtlinie (GPS, Galilieo). \trait{Indoor} teuer, komplex (InfraRed: Active Badge; Radio: BlueTags; Ultrasonic: ActiveBat; Visual: Visualtags; Contact: SmartFloor) \trait{Infrastructure-based} Mobile Radio, WLAN.
+	\item \keyword{Visual Localization} Bestimmen der eigenen Pos. \& Orientierung mithilfe von Bildinformationen (Kamera); SLAM: Verfahren, bei dem System gleichzeitig eigene Position schätzt und eine Karte der Umgebung erstellt (autonomes Fahren etc.); Feature-based: Features werden aus Bildframes extrahiert, um Kamerabewegung zu schätzen; Direkt: minimiert photmetrischen Fehler und verwendet Intensitätsunterschiede der Pixel; Schritte: Feature Detection/Matching, Pose Estimation, Map Update, Loop Closure; Herausforderungen: Beleuchtungsänderungen, Rechenaufwand, Geringe Punktdichte; Technologien: RGB Kameras, Stereo Kameras, Depth Kameras; 
+	\item \keyword{Funklokalisierung} Received Signal Strength Indicator (RSSI); Time of Arrival, Time Difference of Arrival, Angle of Arrival, Fingerprint; 
+	\item \keyword{RSSI} Entfernungsbestimmung zur Quelle anhand empfangenen Signalstärke; $RSSI(d) = RSSI_0 - \eta\cdot10\log_{10}(d)$, $\eta$\dots Verlustexponent.
+\end{itemize}
+
+\begin{minipage}{0.67\linewidth}
+\begin{itemize}
+	\item \keyword{Time of Flight} Messen, wie lange ein Signal für eine Strecke braucht. $d = c \cdot \frac{(t3-t0)-(t2-t1)}{2}$. \nachteil{Erfordert präzise Zeitsynchronisation}.
+	\item \keyword{Time of Arrival} Absoluter Empfangszeitpunkt eines Signals; Vergleiche empfange Zeit mit gesendeter Zeit; Formel: $d = c \cdot (t_{\text{arrival}} - t_{\text{send}})$. \nachteil{Synchronisation nötig (GPS)}. \vorteil{Hochgenau}.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.3\linewidth}
+	\includegraphics[width=\linewidth]{tof.png}
+	\includegraphics[width=\linewidth]{toa.png}
+	% \includegraphics[width=\linewidth]{tri.png}
+\end{minipage}
+
+\begin{itemize}
+	\item \keyword{Position from Distance (Trilateration)} Wenn Entfernungen zu mind. 3 Ankern bekannt sind, kann Position bestimmt werden: $(x-x_i)^2 + (y-y_i)^2 = d_i^2$ für $i=1,2,3$ $\implies$ 3 Gleichungen: nach $(x,y)$ lösen.
+	\item \keyword{Time Diff. of Arrival} Misst Unterschiede in Ankunftszeit eines Signals an mehreren Empfängern; Nur Empfänger müssen untereinander synchronisiert sein und Position bekannt. $d_j - d_i = c \cdot t_j - t_i$ Schnittpunkt der Hyperbeln \textarr Position des Senders. \nachteil{min 3. zeitsynch. Sender.}
+	
+	\item \keyword{Lateration/Angulation} Nutzt geometrische Eigenschaften von Entfernungen; Pos. wird basierend auf Distanz zu bekannten Referenzpunkten berechnet: RSSI; ToA; / Nutzt geometrische Eigenschaft von Dreiecken; Pos. wird basierend auf Winkeln zu bekannten Punkten berechnet: AoA, AoD;
+	
+	\item \keyword{Angle of Arrival} Ankunftswinkel des Signals bei Empfänger. Em-pfänger besitzt mehrere Antennen (Phased-Array); Unterschiedliche Phasen und Laufzeiten der Wellen zwischen Antennen \textarr Einfallswinkel in Grad kann berechnet werden; \trait{Anw.en} Beacon Gateway; Bei Bluetooth 5.1 minimum 2 locators sind nötig für Trilateration;
+
+	\item \keyword{Angle of Departure} Misst den Winkel, in dem das Signal den Sener verlässt; Empfänger: Winkelmessung über Phasenverschiebung mehrerer Antennen; ein AoD Beacon reicht; Wegfindungen und Navig.
+
+	\item \keyword{Indoor Lokalisierung Arten} WiFi Fingerprinting; Bluetooth AoA, AoD; Ultra-Wideband (UWB); unterscheiden sich in Genauigkeit, Kosten etc.
+
+	\item \keyword{WiFi Fingerprinting} Positionbasiertes Verfahren, das Signalstärken von WLAN-Zugangspunkten zur Lokalisierung verwendet; ``Fingerabdruck'' der Umgebung wird erstellt; Training/Mapping \textarr Positionierung
+	\item \keyword{GPS} Satellitenbasiertes Navigationssystem (global);
+	\trait{Control Segment} Überwachung, Steuerung, Uhrensynch. der Satelliten; Bodenstationen (+MasterControl) weltweit; Bahnverfolgung, Updates, Fehlerkorrekturen; 
+	\trait{Space Segment} Mehrere (30+) Satelliten; übertragen radio-navigation Signale (Position, Zeitstempel, Daten); jeder highly stable Atomuhren; \trait{User Segment} Empfänger der Satellitsignale; Berechnung von Pos., Geschw., und Zeit; Mittels ToA mit mind. 4 Satelliten, Trilateration;
+
+\end{itemize}
+
+\section{Communication}
+
+
+\begin{itemize}
+	\item \keyword{Smartphones} als Sensoren; 5 Arten: Accelerometer, Gyroskop, Magnetometer, Näherungsensor (erkennt, ob Objekt in der Nähe), Umgebungslichtsensor (misst Lichtintensität der Umgebung);
+	\item \keyword{Kommunikation} Wired (Ethernet) oder Wireless (WiFi, BT; ZigBee);
+	\item \keyword{Ad Hoc Networks} keine statische Infrastrutkur. \vorteil{self-organizing, dynamisch, gerniger Energieverbrauch, Kosten}. \nachteil{MultiHop Komm.}
+	\item \keyword[ Infrared Data Association]{IrDA} drahtlone Komm. via IR; Kabelersatz;
+	\item \keyword[ RF-based Standard]{Bluetooth} Geringer Energiev. (BLE) \& hohe Verfügbarkeit; up to 10m; \trait{Anw.} Audio, Datenübertragung, Pos.; 2,4 GHz ISM-Band; Datenrate hoch (bis 3Mbps); Stern-Topologie
+	\item \keyword{ZigBee} global standard; very low power \& datarate (20-250kbps); kostengünstig; hohe Skalierbarkeit; Anw: SmartHome, Industrieautomation, Sensor-Netze; Reichweite 10-100m; Mesh;
+	\item \keyword{LoRaWAN} long range (bis zu 15km); sehr geringe Datenrate (bis 50kbps); Energie sehr niedrig; 3 Klassen für verschiedene Zwecke; LPWAN (Low power\dots); Stern; Anw: SmartCity, Landwirtschaft; 
+	\item \keyword{Edge Computing} Datenverarbeitung direkt am Ort der Datenerzeugung; Geringe Latenz, weniger Bandbreite, Datenschutz, Robustheit; Anw: Autonomes Fahren, Industrie 4.0, Notfallsysteme;
+\end{itemize}
+
+\section{Actuators}
+
+\begin{itemize}
+	\item \keyword{Allgemein} Wandeln el. Signale in physikalische Größen um (Bewegung, Licht, Druck, Temp); Gegenteil: Sensor;
+	\item \keyword{Elektro-Motoren} Magnetfeld durch Stromf uss -> Kraft auf Leiter; (DC/AC Motor, Step Motor, Servomotor); F/V = k * B * L * I (S);
+	\item \keyword{Pneumatisch} Druckluft für lineare/rotierende Bewegung (einseitig/ doppelseitig); günstig;; speicherbar; ineffizient; laut; schw. steuerbar;
+	\item \keyword{Hydraulisch} Flüssigkeit statt Luft (\textarr nicht komprimierbar); \vorteil{präziser, leise, konstant bei Belastung} \nachteil{aufwendige Rückführung; mehr Wartung}
+	\item \keyword{Piezoelektrich} Spannung \textarr Kristall(Quart) verformt sich; hochpräzise Motoren; schnelle Reaktion; hohe Spannung nötig; Temperaturabhängig
+	\item \keyword{Magnetostriktiv} Magnetfeld \textarr Material verformt sich; \trait{Anw.} wie piezo;
+	\item \keyword{Bimetall} Zwei Metalle mit untersch. Ausdehnung bei Temp \nachteil{langsam}.
+	\item \keyword{Elektromechanisch} Polymere + Elektrolyte \textarr Dehnung durch Ionenbewegung \vorteil{ große Längenänderung mögl}. \nachteil{langsam}. \trait{Anw.} Prothesen
+	\item \keyword{Displays: LCD} Spannung -> Kristall wird lichtundurchlässig (braucht Hintergrundbeleuchtung; Monitor); OLED: organische Halbleiter, die Licht direkt emittieren; selbstleuchtend; PDP: Gasentladung (Plasma)
+\end{itemize}
+
 \section{Nonfunctional System Characteristics}
+
+\begin{itemize}
+	\item \keyword{Performance}: Effizienz des Systems(Berechnungen); Antwortzeiten; Datendurchsatz (Bits/s); Verarbeitungsgeschw.(Instrucions/s); Skalierb.; Formeln: t=N*C/f; P=I*f/N; C=1/I; I=1/C; N= number of executions;
+	\item \keyword{Real-Time} Korrektheit auch abhängig von Zeitpunkt der Ausgabe; hard: Verpassen der Deadline -> Totaler System Ausfall; Resultat MUSS rechtzeitig; Anw: Airbags, Herschrittmacher, Bahnsteuerung; soft: Verpassen der Deadline -> kein totales Versagen; Leistungsabfall und Qualitätseinbußen; \trait{Anw.} Video-Streaming, Gaming
+	\item \keyword{Safety: Fähigkeit eines Systems, keinen Schaden zu verursachen, auch bei Fehlern; Malign / Benign: Gefährlich \& Kritisch, kann zu Schaden führen (Airplane crash) / Unkritisch, beeinträchtigt nicht die Sicherheit; Fail-Safe: Bei Fehler/Ausfall -> System schaltet in einen sicheren Zustand (HerF.)-> kein Schaden; Anw}Zug Bremsung, Not-Aus-Schalter;
+	\item \keyword{Availability} Wahrsch., dass Syste, zu einem gegebenen Zeitpunkt funktionsbereit ist; A = MTTF / MTTF + MTTR (MTBF)
+	\item \keyword{Trade-Off} Safety vs. Availability; Sicheres Abschalten bei Fehlern und Weiterlaufen/schneller Wiederaufsatz trotz Fehler -> Konf ikt
+	\item \keyword{Maintainability} Maß, wie einfach, schnell und kostengünstig ein System analyisiert, modif ziert, repariert, erweitert werden kann (nach benign failure); Fehlerbehebung; Updates; Dokumentation; MTTR;
+	\item \keyword{Risk} Wahrscheinlichkeit, dass ein unerwünschtes Ereignis eintritt \& die Auswirkung (Schaden) auf System; Hardwarefehler; Sicherheitslücken;
+	\item \keyword{Failure} sichtbares Fehlverhalten des Systems; Fault -> Error -> Failure; Fehlerrate λ = 1/MTTF; Fehlertoleranz, Testing, Fail-Safe-Design; 
+	\item \keyword{Reliability} Wahrscheinlichkeit, dass ein System über ein best. Zeitraum fehlerfrei funktioniert; Formel: Exponentielles Ausfallmodell: R(t) =e-λt ; Serienschaltung: Rges = R1 * R2 … Parallelschaltung: Rges = 1 - (1-R1) * (1-R2) ….; Höhere Reliability ->Redundanz; Fehlererkennung/avoidance/toleranz/korrektur;
+	\item \keyword{Trust} Vetrauen in ein System, dass es verlässlich, sicher, korrekt ist;
+Authenzität, Integrität,Verfügbarkeit,Verlässlichkeit,Datenschutz, Transp.	
+\end{itemize}
+
+\section{Time, Time Models, Clock Sychronization}
+
+\begin{itemize}
+	\item \keyword{Allgeimein} Physikalische Uhr hat Zähler, der periodisich weiterschaltet (Mikrotick); Ganularität: Zeit zw. zwei aufeinanderfolgenden Mikroticks;
+	\item \keyword{Referenzuhr} Andere Uhren beziehen sich zur Sychronisation(Atomuhr);
+	
+	\item \keyword{Clock Drift} Unterschied zw. lokaler Uhrzeit und Referenzzeit (GPS, AU); Ursache: Unvollkommenheiten im Oszillator; Drift Rate: Geschw. mit der Drift zunimmt; -> unterschiedl. Zeitbasis, asynchron; 
+	\item \keyword{Abweichung} Messwert - Sollwert (Offset)
+	\item \keyword{Genauigkeit} Wie nah ist ein Messwert am wahren Wert (Referenz)?
+	\item \keyword{Präzision} Wie eng beieinander liegen mehrere Uhren? (Streuung)
+	\item \keyword{Zeitmessung in verteilten Systemen} Idealfall Alle Uhren sind perfekt mitRefrenzuhr synchronisiert \& mit absoluten Zeitstempel versehen (nicht mögl. in Praxis) -> Einführung von logischen Uhren \& globaler Zeit
+		
+
+	\item \keyword{logische Uhr} “schwache Synchronisation”; keine globale physik. Uhr; zählt Ereignisse und sychronisiert sich bei Kommunikation -> Reihenfolgensicherung; Lamport Algo.: Jeder Knoten hat lokale clocki; Bei Ausführung ein lok. Aktion / Sende-Aktion durch Knoten i -> clocki + 1; Jede Nachricht hat Zeitstempel tm (Uhrzeit des Senders); wenn Knoten zu seiner lokalen Zeit clocki(t) Nachricht empfägt, so stell er seine lok. Uhr auf $\max(clocki(t)), t_m + 1$ vor; bei gleichz. Eintreifen von zwei Nachrichten -> Knotennumer als “Nachkommawert” angehängt;
+	\item \keyword{Vektorzeit} Darstellung kausaler Bzh. zw. Ereig. in verteil. Systemen; Jeder Prozess führt einen Vektor-Zeitstempel; Debugging;Leistungsana.
+
+	\item \keyword{Globale Zeit} Koordination verteiler Prozesse; Sychronisierung; Reasonableness Condition: Empfange Zeitangabe nur dann akzeptabel, wenn Antwortzeit klein genug ist, d.h. innerhalb eines vernünftigen Intervalls liegt; Offset zweier Uhren gemessen in Mikroticks kleiner als Anz. der Mikroticks zw. zwei Ticks der globalen Uhr ist;
+
+	
+	\item \keyword{Interne Synch.} Zentral/Dezentral; keine externe Referenzuhr; “mit/ohneMasteruhr”; Masteruhr sendet periodische Zeitmeldungen an andere Knoten / Phase1: Alle Knoten sammeln Zeitinformation von anderen Knoten; Phase2: jeder Knoten berechnet aus Gesamtinformation Korrekturwert für lok. Uhr; Phase3: lokale Uhren werden gestellt; Algorithmus von Christiansen (jeder Knoten sendet alle pi/2p Sek. Nachricht an Zeit-Server und erhaltet von dort glob. Zeit); Berkley Unix Algorithmus (Deamon-Prozess sammelt period. lok. Zeit)
+
+	\item \keyword{Externe Synch.} Synch. lok. Uhren mit externer Refernzuhr (UTC, GPS, NTP-Server); Absolute Zeitgenauigkeit; GPS: Nanosekunden; NTP 1-50ms; Internet Synch. mit UTC; Mechanismen zur Vermeidung von gr. Verzögerungen; redundate Server; Serverhierarchien; UDP; Multicast; Prinzip: Symmetrischer Modus; Server tauschen paarweise Zeitinfos aus und berechnen dann neue Zeit; liefert best Genauigkeit, ist aber aufwendig; Verfahren: Algo. nach Christian/Aghili/Strong;
+\end{itemize}
 
 \section{Scheduling}
 
+\begin{itemize}
+	\item \keyword{Allgemein} Regelt die Reihenfolge und Zuweisung von Prozessen auf Resourcen (Einhaltung von Deadlines); aktive (CPU)/passive Resourcen; Rahmenbedingungen müssen eingehalten werden;
+	\item \keyword{Arten von Prozessen \& Scheduler: periodisch} wiederholt sich regelmäßig; aperiodisch: kein festes Intervall; dynamisch/statische; nicht-/unterbrechende; zentral (eine CPU) /dezentral (mehrere);
+	\item \keyword{Zeitgesteuert/Prioritätsgesteuert} Zeitp. werden vorab festgelegt; nutzt period. Timer; Scheduler wird bei Ablauf aktiviert; unf exibel; / reagieren dynamisch auf Systemereignisse (neue Tasks verfügbar); CPU niemals untätig, wenn es Aufgaben gibt; Prioritäten werden Task zugeweisen -> Schedule wähle höchste; f exibel und reaktiver
+	\item \keyword{Rate Monotonic} statische, f xed Priority; kürzere Periode = höhere Priorität; alle Prozesse mit harten Deadlines sind periodisch; nicht unterbrechend; Auslastung:
+	\item \keyword{Utilization: prozentuelle Auslastung der CPU durch die Aufgaben: Formel} U = Summe aller Prozesse… Ausführungszeit / Periode;
+	\item \keyword{Utilization Bound} Gibt an, bis zu welchem Auslastungsgrad RMS grantiert funktioniert; Formel: B = n * (21/n - 1); wenn U <= B -> RMS garantiert rechtz. Ausführ.; sonst keine Garantie, aber evtl. trz. planbar
+	\item \keyword{Earliest Deadline First} dynamische; früherste Deadline = höhere Priorität; unterbrechend; MTTF|TR = (A*MTTR)/(1-A) | (MTTF * (1-A)) / A
+	\item \keyword{Least Laxity First} Laxity = Deadline - verbleibende Zeit bis Deadline - restliche Ausführungszeit; geringere Laxity = höhere Priorität; Praxis Tabelle: t, T1 Rest, T1, T2 Rest, T2, T3 Rest, T3, läuft aktuell; Schedule: ablesbar an “t” und “läuft aktuell”; Laxity Diagramm: jedem x-Wert (t) wird der entsprechende y-Wert (Laxity) zugewiesen -> dann erstellte Punkte für jeden Task verbinden -> Diagramm mit Linien..done
+\end{itemize}
+
 \section{Concurrent Models of Execution: Petri Nets}
+
+\begin{itemize}
+
+	\item \keyword{Inzidenzmatrix: Zeilen: Transitionen; Spalten} Stellen; -x für Input einer Transition; +x für den Output einer Transition
+	\item \keyword{T-Invariante} AT mal x = 0; Gleichungssystem aufstellen und lösen; xVektor ist Lösung (allgemeine Lösung oder minimale Lösung); Bedeutung: x-Vektor gibt an, welche Transitionen wie oft gefeuert werden müssen, damit das System wieder zur Startpos. kommt
+	\item \keyword{P-Invariate} A mal y = 0; Gleichungssystem aufstellen und lösen; yVektor ist Lösung (allgemeine Lösung oder minimale Lösung); Bedeutung: Bei jeder erlaubten Schaltfolge bleibt die Gesamtanz. gewichteter Token in bestimm. Stellen konstant -> wird nicht verbraucht
+	\item \keyword{Erreichbarkeitsgraph} Starte mit M0; Prüfe für jede Transition ob aktivierbar; Bsp.: M1 = M0 + T0 …. usw. am Ende soll Zyklus erreicht
+	\item \keyword{Home State} ist, wenn sie von allen erreichbaren Markierungen aus wieder erreichbar ist; zyklische Natur; rückführbar; verlustfrei;
+	\item \keyword{Live} Kann Transition in mind. einem weiteren Zustand wieder feuern?
+	\item \keyword{Bounded} In keiner erreichb. Mark. gibt es mehr als x Tokens pro Stelle
+	\item \keyword{Safe} Wenn in jeder erreichb. Mark. keine Stelle mehr als ein T enthält;
+	\item \keyword{Conservativeness} Gewichtet Summe bzgl. einer Stellenmenge {P1, P2} bleibt in jeder erreichbaren Markierung konstant (z.B.: Summe: 2);
+	\item \keyword{State Machine} Jede Transition hat genau eine eingeh. \& ausgeh. Kante
+	\item \keyword{Marked Graph} Jede Stelle hat genau eine eingeh. \& ausgeh. Kante
+	\item \keyword{Conf ict-Free Net} Wenn von jeder Stelle nur eine Transition ab geht
+	\item \keyword{Free Choice Net} Alle Transitionen mit mehreren eingeh. Kanten erhalten diese ausschließlich von Stellen, die nur auf sie zeigen
+	\item \keyword{General Net} Keine Einschränkungen; immer erfüllt. semi-markov; isomorphic; recurrence equations
+\end{itemize}
 
 \end{document}
