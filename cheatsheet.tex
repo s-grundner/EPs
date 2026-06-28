@@ -1,14 +1,13 @@
 \documentclass[
 	a4paper,
 	twocolumn,
-	9pt
+	fontsize=8pt
 ]{scrartcl}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-
-% \usepackage[document]{ragged2e}
 \usepackage[margin=5mm]{geometry}
+\usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{amsmath}
 \usepackage{amsfonts}
@@ -17,11 +16,13 @@
 \usepackage{graphicx}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{fontspec}
-\setmainfont{HelveticaNeue}
+\setmainfont{Latin Modern Roman}
 \setitemize{
 	nolistsep,
 	noitemsep,
-	leftmargin=0pt
+	leftmargin=0pt,
+	itemsep=1pt,
+	topsep=2pt
 }
 
 \newcommand{\crule}[1]{
@@ -32,13 +33,16 @@
 \newcommand{\keyword}[2][]{{\textbf{#2}\textit{#1}:}}
 \newcommand{\trait}[1]{{\color{CadetBlue}\textbf{#1}:}}
 
-\newcommand{\josip}{\vspace{2pt}\hrule\vspace{2pt}}
+\newcommand{\josip}{\vspace{1pt}\hrule\vspace{1pt}}
 
-\renewcommand{\section}[1]{{\color{BrickRed}\crule{#1}}}
+\renewcommand{\section}[1]{\par\vspace{2pt}{\color{BrickRed}\crule{#1}}\vspace{1pt}\par}
 \newcommand{\vorteil}[1]{{\color{OliveGreen}#1}}
 \newcommand{\nachteil}[1]{{\color{Sepia}#1}}
 \newcommand{\textarr}{$\rightarrow$ }
 \setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{0.95}
+\small
 
 \begin{document}
 
@@ -48,23 +52,17 @@
 
 \begin{itemize}
 	\item \keyword{Optical Codes} Barcode, QR, Aztec, PDF417
-	\item \keyword{Barcode} Konstrast zw. Lücken und Strichen; \trait{Datenformat} UPC.
-	\item \keyword[ Universal Product Code]{UPC} Identifikation von Produktklassen \trait{Verwendung} Produktverfolgung, Automatisierung von Kassen und War- ensystemen, Fehlerreduktion, Effizienzsteigerung. \vorteil{einfach, günstig, zuverlässig}. \nachteil{begrenzte daten, keine individuelle identifizierung.}
+	\item \keyword{Barcode} Kontrast zw. Strichen/Lücken; \trait{Format} UPC.
+	\item \keyword[ Universal Product Code]{UPC} Produktidentifikation; \trait{Einsatz} Kasse, Lager, Verfolgung. \vorteil{einfach, günstig}. \nachteil{wenig Daten, keine individuelle ID}.
 \end{itemize}
 
 \begin{minipage}{.74\linewidth}
 \begin{itemize}
-	\item \keyword[ Quick Response]{QR}: 2D-matrix. \trait{Verwendung} Text, URLs. \vorteil{mehr Daten (max. 2953 Bytes)}.
+	\item \keyword[ Quick Response]{QR} 2D-Matrix; \trait{Einsatz} Text, URLs. \vorteil{bis zu 2953 Bytes}.
 	
-	\trait{Codierung} 
-	{\color{Bittersweet}Finder patterns,}
-	{\color{VioletRed}Alignment pattern,}
-	{\color{Cyan}Timing pattern,}
-	{\color{Dandelion}Format info,}
-	{\color{YellowGreen}Data,}
-	{\color{Orchid}Error correction.}
+	\trait{Codierung} {\color{Bittersweet}Finder patterns,} {\color{VioletRed}Alignment,} {\color{Cyan}Timing,} {\color{Dandelion}Format,} {\color{YellowGreen}Daten,} {\color{Orchid}Fehlerkorrektur}.
 
-	\trait{Decodierung} Kamera erkennt ausrichtung, Datenbits lesen, Fehlerkorrektur anwenden.
+	\trait{Decodierung} Kamera erkennt Ausrichtung, liest Bits, korrigiert Fehler.
 \end{itemize}
 \end{minipage}\hfill
 \begin{minipage}{.23\linewidth}
@@ -74,13 +72,13 @@
 \josip
 
 \begin{itemize}
-	\item \keyword[ Radio Frequency Id.]{RFID} Identifikation durch Funkwellen. \trait{Anw.} Logistik, Zahlung, Zutritt. \trait{Komponenten} Transponder (Datenspeicher [SRAM, EEPROM, FRAM], Antenne), Reader (Energieversorgung, Antenne, Schnittstelle). \trait{Modi} Full-/Half-Duplex (\si{\byte\per\second} bis \si{\kilo\byte\per\second}). \trait{Datenformat} \emph{EPC}.
-	\item \keyword[ Electronic Product Code (96Bit)]{EPC} Identifikation von Objekt \emph{instanzen}. Verwendet mit RFID. Struktur (G-Format): Header (8), EPC Manager (28), Object Class (24), Serial Number (36)
-	\item \keyword[ Near Field Communication]{NFC} Hardwaretechnologie basis für RFID. \trait{Definiert} Frequenz (\SI{13.56}{\mega\hertz}), Abstand zwischen Transponder und Reader (\SI{20}{\centi\meter}).
+\item \keyword[ Radio Frequency Id.]{RFID} Identifikation per Funk; \trait{Einsatz} Logistik, Zahlung, Zutritt. \trait{Komponenten} Transponder, Reader. \trait{Modi} Full-/Half-Duplex. \trait{Format} \emph{EPC}.
+\item \keyword[ Electronic Product Code (96Bit)]{EPC} Identifikation von Objekt-\emph{instanzen}; mit RFID. Struktur (G-Format): Header, EPC-Manager, Object Class, Serial Number.
+\item \keyword[ Near Field Communication]{NFC} RFID-Basis; \trait{Def.} Frequenz \SI{13.56}{\mega\hertz}, Abstand \SI{20}{\centi\meter}.
 
 	\josip
 
-	\item \keyword{Smartdust} Sensornetzwerk aus mikr. kleinen MEMS-Sensoren (sog. \emph{Motes}). Messung von physikalischen Größen: Licht, Temp, Vibration, Magnetfeld, Chemische Stoffe. \trait{Komponenten} Sensor, ADC, DSP, Übertragungssystem, Versorgung (Batterie, Passive Energy Harvesting [Photovoltaik, Thermisch, Mechanisch/Kinetisch, Elektromagnetisch])
+	\item \keyword{Smartdust} MEMS-Sensornetzwerk (\emph{Motes}); misst Licht, Temp., Vibration, Magnetfeld, Chemie. \trait{Komponenten} Sensor, ADC, DSP, Funk, Energieversorgung.
 \end{itemize}
 
 \section{Authentication}
