@@ -129,7 +129,7 @@
 \begin{itemize}
 	\item \keyword{Arten} \trait{Absolut} GPS \textarr Position via Längengrad, Breitgrangrad, Höhe; \trait{Relativ} zu fixed Radio-Beacons (Trilateration) \trait{Symbolisch} abstrakt, z.B. Adresse, Ortsbeschreibung.
 	\item \keyword{Relevant} Orientation (Rollen, Nicken, Gieren). Geschwindigkeit.
-	\item \keyword{Positioning/Tracking} \trait{Tracking} Positionierungssystem (Smartpho-ne) bestimmt seine eigene Position. \trait{Postioning} Sensorennetzwerk (Kamera) verfolgt/bestimmt Position von anderen Objekten.
+	\item \keyword{Positioning/Tracking} \trait{Positioning} Positionierungssystem (Smartphone) bestimmt seine eigene Position. \trait{Tracking} Sensorennetzwerk (Kamera) verfolgt/bestimmt Position von anderen Objekten.
 	\item \keyword{Locationsensors Kategorien} \trait{Physisch} echte Position durch Infrastruktur (GPS, Satelliten); \trait{Virtuell} aus digitalen Infos (IP-Adresse) \trait{Logisch} Kombination mit Datenbank (Raumname aus Funklokalisierung)
 	\item \keyword{Location Sensing Techniken} Lateration, Angulation, Scene Analysis
 	\item \keyword{Klassifikation von Ortungssystemen} \trait{Satellite-Based} brauchen Sichtlinie (GPS, Galilieo). \trait{Indoor} teuer, komplex (InfraRed: Active Badge; Radio: BlueTags; Ultrasonic: ActiveBat; Visual: Visualtags; Contact: SmartFloor) \trait{Infrastructure-based} Mobile Radio, WLAN.
@@ -150,7 +150,7 @@
 	
 	\item \keyword{Lateration} Nutzt geom. Eigenschaften von Entfernungen. Pos. wird basierend auf Distanz zu bekannten Referenzpunkten berechnet: RSSI, ToA. \keyword{Angulation} Nutzt geom. Eigenschaft von Dreiecken; Pos. wird basierend auf Winkeln zu bekannten Punkten berechnet: AoA, AoD;
 	
-	\item \keyword{Angle of Arrival} Ankunftswinkel des Signals bei Empfänger. Em-pfänger besitzt mehrere Antennen (Phased-Array); Unterschiedliche Phasen und Laufzeiten der Wellen zwischen Antennen \textarr Einfallswinkel in Grad kann berechnet werden; \trait{Anw.en} Beacon Gateway; Bei Bluetooth 5.1 minimum 2 locators sind nötig für Trilateration;
+	\item \keyword{Angle of Arrival} Ankunftswinkel des Signals bei Empfänger. Em-pfänger besitzt mehrere Antennen (Phased-Array); Unterschiedliche Phasen und Laufzeiten der Wellen zwischen Antennen \textarr Einfallswinkel in Grad kann berechnet werden; \trait{Anw.en} Beacon Gateway; \vorteil{Bei Bluetooth 5.1 minimum 2 locators sind nötig für Trilateration}.
 
 	\item \keyword{Angle of Departure} Misst den Winkel, in dem das Signal den Sener verlässt; Empfänger: Winkelmessung über Phasenverschiebung mehrerer Antennen; ein AoD Beacon reicht; Wegfindungen und Navig.
 
@@ -172,9 +172,9 @@
 	\item \keyword{Ad Hoc Networks} keine statische Infrastrutkur. \vorteil{self-organizing, dynamisch, gerniger Energieverbrauch, Kosten}. \nachteil{MultiHop Komm.}
 	\item \keyword[ Infrared Data Association]{IrDA} drahtlone Komm. via IR; Kabelersatz;
 	\item \keyword[ RF-based Standard]{Bluetooth} Geringer Energiev. (BLE) \& hohe Verfügbarkeit; up to 10m; \trait{Anw.} Audio, Datenübertragung, Pos.; 2,4 GHz ISM-Band; Datenrate hoch (bis 3Mbps); Stern-Topologie
-	\item \keyword{ZigBee} global standard; very low power \& datarate (20-250kbps); kostengünstig; hohe Skalierbarkeit; Anw: SmartHome, Industrieautomation, Sensor-Netze; Reichweite 10-100m; Mesh;
-	\item \keyword{LoRaWAN} long range (bis zu 15km); sehr geringe Datenrate (bis 50kbps); Energie sehr niedrig; 3 Klassen für verschiedene Zwecke; LPWAN (Low power\dots); Stern; Anw: SmartCity, Landwirtschaft; 
-	\item \keyword{Edge Computing} Datenverarbeitung direkt am Ort der Datenerzeugung; Geringe Latenz, weniger Bandbreite, Datenschutz, Robustheit; Anw: Autonomes Fahren, Industrie 4.0, Notfallsysteme;
+	\item \keyword{ZigBee} global standard; very low power \& datarate (20-250kbps); kostengünstig; hohe Skalierbarkeit; \trait{Anw.} SmartHome, Industrieautomation, Sensor-Netze; Reichweite 10-100m; Mesh;
+	\item \keyword{LoRaWAN} long range (bis zu 15km); sehr geringe Datenrate (bis 50kbps); Energie sehr niedrig; 3 Klassen für verschiedene Zwecke; LPWAN (Low power\dots); Stern; \trait{Anw.} SmartCity, Landwirtschaft; 
+	\item \keyword{Edge Computing} Datenverarbeitung direkt am Ort der Datenerzeugung; \vorteil{Geringe Latenz, weniger Bandbreite, Datenschutz, Robustheit}. \trait{Anw.} Autonomes Fahren, Industrie 4.0, Notfallsysteme;
 \end{itemize}
 
 \section{Actuators}
@@ -194,15 +194,16 @@
 \section{Nonfunctional System Characteristics}
 
 \begin{itemize}
-	\item \keyword{Performance} Effizienz des Systems (Berechnungen), Antwortzeiten, Datendurchsatz ($\frac{Bit}{s}$), Verarbeitungsgeschw. ($\frac{Inst}{s}$), Skalierb. \trait{Formeln} $t=N\frac{C}{f}, P=I\frac{N}{N}, C=\frac{1}{I}$ (N=num. of executions; C=Cycles per Instr.)
-	\item \keyword{Real-Time} Korrektheit auch abh. von Zeitpunkt der Ausgabe; \trait{Hard} Verpassen der Deadline \textarr Totaler Ausfall; Resultat MUSS rechtzeitig; \trait{Anw.} Airbags, Herzschrittmacher, Bahnsteuerung; \trait{Soft}: Verpassen der Deadline \textarr kein totales Versagen; Leistungsabfall und Qualitätseinbußen; \trait{Anw.} Streaming, Gaming.
+	\item \keyword{Performance} Effizienz des Systems (Berechnungen), Antwortzeiten, Datendurchsatz ($\frac{Bit}{s}$), Verarbeitungsgeschw. ($\frac{Inst}{s}$), Skalierb. \trait{Formeln} $t=N\frac{C}{f}, P=I\frac{f}{N}, C=\frac{1}{I}$ (N=num. of executions; C=Cycles per Instr.)
+	\item \keyword{Real-Time} Korrektheit auch abh. von Zeitpunkt der Ausgabe; \trait{Hard} Verpassen der Deadline \textarr Totaler Ausfall; Resultat MUSS rechtzeitig; \trait{Anw.} Airbags, Herzschrittmacher, Bahnsteuerung; \trait{Soft} Verpassen der Deadline \textarr kein totales Versagen; Leistungsabfall und Qualitätseinbußen. \trait{Anw.} Streaming, Gaming.
 	\item \keyword{Safety} Fähigkeit eines Systems, keinen Schaden zu verursachen, auch bei Fehlern; Malign / Benign: Gefährlich \& Kritisch, kann zu Schaden führen (Airplane crash) / Unkritisch, beeinträchtigt nicht die Sicherheit; Fail-Safe: Bei Fehler/Ausfall 	\textarr  System schaltet in einen sicheren Zustand \textarr kein Schaden; \trait{Anw.} Zug Bremsung, Not-Aus-Schalter;
 	\item \keyword{Availability} Wahrsch., dass Syste, zu einem gegebenen Zeitpunkt funktionsbereit ist; $A = \frac{MTTF}{MTBF}=\frac{MTTF}{MTTF + MTTR}$.
 	\item \keyword{Trade-Off} Safety vs. Availability; Sicheres Abschalten bei Fehlern und Weiterlaufen/schneller Wiederaufsatz trotz Fehler \textarr Konflikt
 	\item \keyword{Maintainability} Maß, wie einfach, schnell und kostengünstig ein System analyisiert, modifiziert, repariert, erweitert werden kann (nach benign failure), Fehlerbehebung, Updates, Dokumentation, $MTTR$;
 	\item \keyword{Risk} Wahrscheinlichkeit, dass ein unerwünschtes Ereignis eintritt \& die Auswirkung (Schaden) auf System; Hardwarefehler; Sicherheitslücken;
-	\item \keyword{Failure} sichtbares Fehlverhalten des Systems; Fault 	\textarr  Error 	\textarr  Failure; Fehlerrate $\lambda = \frac{1}{MTTF}$; Fehlertoleranz, Testing, Fail-Safe-Design; 
-	\item \keyword{Reliability} Wahrscheinlichkeit, dass ein System über ein best. Zeitraum fehlerfrei funktioniert; Formel: Exponentielles Ausfallmodell: $R(t) =e^{-\lambda t}$, Serie: $R_{ges} = R_1R_2$, Parallel: $R_{ges} = 1 - (1-R_1)(1-R_2)$. Höhere Reliability \textarr Redundanz; Fehlererkennung/avoidance/toleranz/korrektur. \keyword{Trust} Vetrauen in ein System, dass es verlässlich, sicher, korrekt ist; Authenzität, Integrität,Verfügbar,Datenschutz, Transparent.	
+	\item \keyword{Failure} sichtbares Fehlverhalten des Systems; Fault \textarr Error \textarr  Failure; Fehlerrate $\lambda = \frac{1}{MTTF}$; Fehlertoleranz, Testing, Fail-Safe-Design; 
+	\item \keyword{Reliability} Wahrscheinlichkeit, dass ein System über ein best. Zeitraum fehlerfrei funktioniert; Formel: Exponentielles Ausfallmodell: $R(t) =e^{-\lambda t}$, Serie: $R_{ges} = R_1R_2$, Parallel: $R_{ges} = 1 - (1-R_1)(1-R_2)$. Höhere Reliability \textarr Redundanz; Fehlererkennung/avoidance/toleranz/korrektur.
+	\item \keyword{Trust} Vetrauen in ein System, dass es verlässlich, sicher, korrekt ist; Authenzität, Integrität,Verfügbar,Datenschutz, Transparent.	
 \end{itemize}
 
 \section{Time, Time Models, Clock Sychronization}
@@ -216,11 +217,11 @@
 	\item \keyword{Präzision} Wie eng beieinander liegen mehrere Uhren? (Streuung)
 	\item \keyword{Zeitmessung in verteilten Systemen} Idealfall Alle Uhren sind perfekt mit Refrenzuhr synch. \& mit absoluten Zeitstempel versehen (nicht mögl. in Praxis) \textarr Einführung von logischen Uhren \& globaler Zeit.
 
-	\item \keyword{logische Uhr} “schwache Synchronisation”; keine globale physik. Uhr; zählt Ereignisse und sychronisiert sich bei Kommunikation \textarr Reihenfolgensicherung; Lamport Algo.: Jeder Knoten hat lokale clocki; Bei Ausführung ein lok. Aktion / Sende-Aktion durch Knoten i \textarr clocki + 1; Jede Nachricht hat Zeitstempel tm (Uhrzeit des Senders); wenn Knoten zu seiner lokalen Zeit clocki(t) Nachricht empfägt, so stell er seine lok. Uhr auf $\max(clocki(t)), t_m + 1)$ vor. bei gleichz. Eintreffen von zwei Nachrichten \textarr Knotennumer als ``Nachkommawert'' angehängt.
+	\item \keyword{logische Uhr} ``schwache Synchronisation''; keine globale physik. Uhr; zählt Ereignisse und sychronisiert sich bei Kommunikation \textarr Reihenfolgensicherung; Lamport Algo.: Jeder Knoten hat lokale clocki; Bei Ausführung ein lok. Aktion / Sende-Aktion durch Knoten $i$ \textarr $clock_i + 1$; Jede Nachricht hat Zeitstempel $t_m$ (Uhrzeit des Senders); wenn Knoten zu seiner lokalen Zeit $clock_i(t)$ Nachricht empfägt, so stell er seine lok. Uhr auf $\max(clock_i(t)), t_m + 1)$ vor. Bei gleichzeitigem Eintreffen von zwei Nachrichten \textarr Knotennumer als ``Nachkommawert'' angehängt.
 	\item \keyword{Vektorzeit} Darstellung kausaler Beziehung. zw. Ereignissen in verteilten Systemen; Jeder Prozess führt einen Vektor-Zeitstempel. \trait{Anw.} Debugging, Leistungsanalyse.
 	\keyword{Globale Zeit} Koordination verteiler Prozesse; Sychronisierung; Reasonableness Condition: Empfange Zeitangabe nur dann akzeptabel, wenn Antwortzeit klein genug ist, d.h. innerhalb eines vernünftigen Intervalls liegt; Offset zweier Uhren gemessen in Mikroticks kleiner als Anz. der Mikroticks zw. zwei Ticks der globalen Uhr ist;
-	\keyword{Interne Synch.} De/Zentral; keine externe Referenzuhr; ``mit/ohne Masteruhr''; Masteruhr sendet periodische Zeitmeldungen an andere Knoten \trait{Phase1} Alle Knoten sammeln Zeitinformation von anderen Knoten. \trait{Phase2} jeder Knoten berechnet aus Gesamtinfo Korrekturwert für lok. Uhr. \trait{Phase3} lokale Uhren werden gestellt. \trait{Algorithmus} Christiansen (jeder Knoten sendet alle pi/2p Sek. Nachricht an Zeit-Server und erhaltet von dort glob. Zeit). Berkley Unix (Deamon-Prozess sammelt period. lok. Zeit)
-	\item \keyword{Externe Synch.} Synch. lok. Uhren mit externer Refernzuhr (UTC, GPS, NTP-Server); Absolute Zeitgenauigkeit; GPS: Nanosekunden; NTP 1-50ms; Internet Synch. mit UTC; Mechanismen zur Vermeidung von gr. Verzögerungen; redundate Server; Serverhierarchien; UDP; Multicast; Prinzip: Symmetrischer Modus; Server tauschen paarweise Zeitinfos aus und berechnen dann neue Zeit; liefert best Genauigkeit, ist aber aufwendig; Verfahren: Algo. nach Christian/Aghili/Strong;
+	\item \keyword{Interne Synch.} De/Zentral; keine externe Ref. uhr; ``mit/ohne Masteruhr''; Masteruhr sendet periodische Zeitmeldungen an andere Knoten \trait{Phase1} Alle Knoten sammeln Zeitinformation von anderen Knoten. \trait{Phase2} jeder Knoten berechnet aus Gesamtinfo Korrekturwert für lok. Uhr. \trait{Phase3} lokale Uhren werden gestellt. \trait{Algorithmus} Christiansen (jeder Knoten sendet alle $\frac{\Pi}{2}p$ Sek. Nachricht an Zeit-Server und erhaltet von dort glob. Zeit). Berkley Unix (Deamon-Prozess sammelt period. lok. Zeit)
+	\item \keyword{Externe Synch.} Synch. lok. Uhren mit externer Refernzuhr (UTC, GPS, NTP-Server); Absolute Zeitgenauigkeit; GPS: Nanosekunden; NTP \si{1}-\SI{50}{\milli\second}; Internet Synch. mit UTC; Mechanismen zur Vermeidung von gr. Verzögerungen; redundate Server; Serverhierarchien; UDP; Multicast; Prinzip: Symmetrischer Modus; Server tauschen paarweise Zeitinfos aus und berechnen dann neue Zeit; liefert best Genauigkeit, ist aber aufwendig; Verfahren: Algo. nach Christian/Aghili/Strong;
 \end{itemize}
 
 \section{Scheduling}
@@ -228,8 +229,8 @@
 \begin{itemize}
 	\item \keyword{Allgemein} Regelt die Reihenfolge und Zuweisung von Prozessen auf Resourcen (Einhaltung von Deadlines); aktive (CPU)/passive Resourcen; Rahmenbedingungen müssen eingehalten werden;
 	\keyword{Arten von Prozessen \& Scheduler} periodisch/aperiodisches intervall, dynamisch/statische; nicht-/unterbrechende; zentral (eine CPU)/dezentral (mehrere);
-	\item \keyword{Zeitgesteuert/Prioritätsgesteuert} Zeitp. werden vorab festgelegt; nutzt period. Timer; Scheduler wird bei Ablauf aktiviert; unf exibel; / reagieren dynamisch auf Systemereignisse (neue Tasks verfügbar); CPU niemals untätig, wenn es Aufgaben gibt; Prioritäten werden Task zugeweisen \textarr Schedule wähle höchste; f exibel und reaktiver
-	\item \keyword{Rate Monotonic} statische, fixed Priority; kürzere Periode = höhere Priorität; alle Prozesse mit harten Deadlines sind periodisch; nicht unterbrechend; Auslastung:
+	\item \keyword{Zeitgesteuert/Prioritätsgesteuert} Zeitp. werden vorab festgelegt; nutzt period. Timer; Scheduler wird bei Ablauf aktiviert; unflexibel; / reagieren dynamisch auf Systemereignisse (neue Tasks verfügbar); CPU niemals untätig, wenn es Aufgaben gibt; Prioritäten werden Task zugeweisen \textarr Schedule wähle höchste; flexibel und reaktiver
+	\item \keyword{Rate Monotonic} statische, fixed Priority; kürzere Periode = höhere Priorität; alle Prozesse mit harten Deadlines sind periodisch; nicht unterbrechend; \trait{Auslastung} $\sum_{\text{proc,}i} \frac{\tau_i}{p_i}\leq n(\sqrt[n]{2}-1)$
 	\trait{Utilization} prozentuelle Auslastung der CPU durch die Aufgaben: Formel: $U = \sum \frac{t_{exe}}{t_{period}}$.
 	\trait{Utilization Bound} Gibt an, bis zu welchem Auslastungsgrad RMS grantiert funktioniert. Formel: $U \leq B: B = n(\sqrt[n]{2} - 1)$, \textarr RMS garantiert rechtz. Ausführ.; sonst keine Garantie, aber evtl. trz. planbar
 	\item \keyword[ Earliest Deadline First]{EDF} dynamisch. nächste Deadline: $\uparrow$ Priorität.
